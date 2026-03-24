@@ -1,109 +1,119 @@
 # Grey Swan Signals (GSS)
 
-A real-time market stress monitoring system that tracks financial conditions across multiple domains to detect elevated tail-risk environments before they fully materialize.
+A real-time market stress monitoring system that tracks financial conditions across multiple dimensions to detect elevated tail-risk environments before they fully materialize.
 
 ## What It Does
 
 The GSS Index aggregates dozens of financial signals into a single composite score (0-100) that reflects the current level of systemic stress in US financial markets. It is designed to provide early warning of conditions that historically precede significant market drawdowns — the kind of grey swan events that are plausible but underpriced.
 
-The system produces a self-contained HTML dashboard updated on a regular schedule, showing the composite score, domain-level breakdowns, and individual signal readings.
+The system powers an interactive web dashboard updated daily on US market hours, featuring:
 
-**Live dashboard:** [gss-bry.pages.dev](https://gss-bry.pages.dev)
+- **Composite GSS Index** with domain-level breakdowns
+- **Individual signal pages** with historical trend charts, S&P 500 and Nasdaq overlays, and stress period annotations
+- **Drawdown event analysis** covering 13 major equity drawdowns from 1987 to present
+- **Movers feed** surfacing signals that recently crossed into a new status tier or moved sharply
+- Light and dark mode
+
+**Live site:** [greyswansignals.com](https://greyswansignals.com)
 
 ## Scoring Tiers
 
 | Tier | Range | Interpretation |
 |------|-------|---------------|
-| BASELINE | 0 - 25 | Normal conditions. No elevated systemic risk signals. |
-| WATCH | 26 - 50 | Emerging stress in one or more domains. Warrants closer monitoring. |
-| ALERT | 51 - 75 | Multiple stress signals active. Conditions consistent with historical pre-drawdown periods. |
-| CRITICAL | 76 - 100 | Broad systemic stress across domains. Historically rare; associated with major market dislocations. |
+| BASELINE | 0–25 | Normal conditions. No elevated systemic risk signals. |
+| WATCH | 26–50 | Emerging stress in one or more domains. Warrants closer monitoring. |
+| ALERT | 51–75 | Multiple stress signals active. Conditions consistent with historical pre-drawdown periods. |
+| CRITICAL | 76–100 | Broad systemic stress across domains. Historically rare; associated with major market dislocations. |
 
-## Signal Domains
+## Signal Vectors
 
-The GSS tracks signals across **8 domains**, each capturing a distinct dimension of financial stress:
+The GSS tracks signals across **7 vectors**, each capturing a distinct dimension of financial stress:
 
-### Credit & Funding
-Measures the cost and availability of corporate and interbank borrowing. Includes high-yield and investment-grade credit spreads, short-term funding market stress indicators, and commercial paper premiums.
+### Volatility
+Tracks implied volatility and macro conditions across equity, fixed-income, and commodity markets — capturing both the level and rate of change in market fear and broad economic headwinds.
 
 **Sample signals:**
-- **US HY Option-Adjusted Spread** — Extra yield investors demand to hold junk bonds over Treasuries. Widening signals higher default risk.
-- **SOFR-OIS Spread** — Gap between overnight bank borrowing rate and Fed policy rate. Widening indicates stress in money market plumbing.
+- **Fear Index** — Equity market implied volatility. Sudden spikes often mark stress onset.
+- **Bond Market Volatility** — The bond market's equivalent of VIX. High bond vol with moderate equity vol signals rate-driven stress.
+- **Tail Risk Hedging** — Measures demand for extreme downside protection. Rising demand with calm headlines suggests sophisticated positioning ahead of trouble.
+- **Yield Curve** — Yield curve inversion has preceded every US recession since 1955.
+- **Oil Prices** — Upward oil shocks raise economy-wide costs and precede credit and equity deterioration.
+
+### Credit Risks
+Measures appetite for corporate credit risk across the quality spectrum, from the weakest speculative-grade borrowers to investment-grade issuers. Stress that originates at the lowest-quality rung and migrates upward is the signature of a credit cycle turning.
+
+**Sample signals:**
+- **High Yield OAS** — Extra yield investors demand to hold junk bonds over Treasuries. Widening signals higher default risk.
+- **CCC & Lower OAS** — The most distressed tier of corporate debt. First to crack in a credit cycle downturn.
+- **Investment Grade OAS** — When stress migrates from junk to IG, it signals broad credit deterioration.
 - **Commercial Paper Spread** — Premium corporations pay for short-term borrowing. Spikes indicate companies struggling to roll debt.
 
-### Market Volatility
-Tracks implied volatility across equity and fixed-income markets, capturing both the level and rate of change in market fear.
+### Bank Stress
+Monitors stress in the institutions that intermediate credit — bank equity performance and private credit proxies that price in balance sheet deterioration months before it appears in official data.
 
 **Sample signals:**
-- **VIX Rate of Change** — How fast fear is rising in the stock market. Sudden spikes often mark stress onset earlier than absolute level.
-- **MOVE Index** — Bond market's equivalent of VIX. High MOVE with moderate VIX signals rate-driven stress.
-- **CBOE SKEW Index** — Measures demand for extreme downside protection. Rising SKEW with calm VIX suggests sophisticated hedging ahead of trouble.
+- **Large Banks Underperformance** — Bank stocks underperforming the S&P 500 reflect early awareness of counterparty or credit stress.
+- **Regional Bank Drawdown** — Regional banks are more exposed to commercial real estate and duration risk; led the 2023 SVB failure by weeks.
+- **Private Credit Stress** — Business development company drawdowns signal stress in private lending markets.
+- **Leveraged Loan ETF Drawdown** — Falling leveraged loan prices indicate tightening conditions for the most indebted borrowers.
 
-### Macro Conditions
-Broad economic and financial indicators that shape the backdrop for market stress.
-
-**Sample signals:**
-- **2Y/10Y Treasury Yield Spread** — Yield curve inversion has preceded every US recession since 1955.
-- **National Financial Conditions Index** — Composite of 105 financial variables measuring overall US financial conditions.
-- **Crude Oil Price Shock** — Upward oil shocks raise economy-wide costs and precede credit and equity deterioration.
-
-### Liquidity Plumbing
-Monitors the structural plumbing of the US financial system — the reserves, balances, and settlement mechanisms that underpin all other markets.
-
-**Sample signals:**
-- **Fed Overnight Reverse Repo Usage** — Cash that money market funds park at the Federal Reserve. Very low balances signal exhausted liquidity buffers.
-- **Treasury General Account Balance** — US Treasury's operating account at the Fed. Refills after debt ceilings drain bank reserves and tighten conditions.
-- **Treasury Settlement Fails** — Persistent spikes indicate collateral scarcity or dealer funding stress.
-
-### Cross-Asset Contagion
+### Contagion
 Detects stress transmission channels between global markets, with particular attention to yen carry trade dynamics and European sovereign risk.
 
 **Sample signals:**
-- **USD/JPY Rate of Change** — Rapid yen strengthening signals unwinding of carry trades that can cascade globally.
+- **JPY/USD Exchange Rate** — Rapid yen strengthening signals unwinding of carry trades that can cascade globally.
 - **Nikkei 225 Drawdown** — Sharp declines confirm carry trade unwinding at scale.
+- **Hedge Fund Positioning in Yen Futures** — Extreme short-yen positioning by speculators increases the risk of a disorderly unwind.
 - **Italy/Spain Spread over Bunds** — Widening signals resurgent European sovereign debt stress.
-- **Equity-Treasury Correlation** — Positive correlation signals regime breakdown where traditional diversification no longer works.
 
-### Valuation & Fragility
-Captures the degree to which elevated valuations and narrow market breadth amplify vulnerability to any trigger event.
+### Valuation
+Measures how much cushion the market has against a shock — combining the margin of safety in price terms with the breadth and structural integrity of demand supporting the current level.
 
 **Sample signals:**
 - **Shiller CAPE Ratio** — Stock prices relative to 10-year average earnings. High valuations amplify damage from any shock.
 - **Equity Risk Premium** — Earnings yield minus Treasury yield. Near zero means stocks offer no premium over bonds.
-- **S&P 500 Top-10 Concentration** — Extreme mega-cap concentration means stress in 1-2 names can trigger systemic drawdowns.
 - **Market Breadth** — Equal-weight vs cap-weight S&P 500. Below 1.0 signals fragile narrow leadership.
+- **Inflation Expectations** — Extreme readings in either direction — runaway inflation or deflation fears — signal macro regime stress.
 
-### Banking Sector Stress
-Tracks large and regional bank equities as real-time proxies for the health of the banking system.
+### Liquidity
+Monitors the structural plumbing of the US financial system — the reserves, balances, funding rates, and settlement mechanisms that underpin all other markets.
 
 **Sample signals:**
-- **Large Bank Relative Performance** — Bank stocks underperforming the S&P 500 reflect early awareness of counterparty or credit stress.
-- **Regional Bank ETF Drawdown** — Regional banks are more exposed to commercial real estate and duration risk; led the 2023 SVB failure by weeks.
-- **Large/Regional Bank Divergence** — Regional decline alone is idiosyncratic; both falling is systemic.
+- **Overnight Reverse Repo Level** — Cash that money market funds park at the Federal Reserve. Very low balances signal exhausted liquidity buffers.
+- **Bank Reserve Balances** — Total reserves in the banking system. Declining reserves tighten conditions across the board.
+- **Interbank Funding Stress** — Gap between overnight bank borrowing rate and Fed policy rate. Widening indicates stress in money market plumbing.
+- **Treasury Repo Settlement Fails** — Persistent spikes indicate collateral scarcity or dealer funding stress.
 
-### Safe Haven Dynamics
-Context-only domain that interprets gold and bond flows conditionally rather than directionally.
+### Safe Haven
+Context-only vector that interprets gold and bond flows conditionally rather than directionally. Safe Haven readings provide context to the other vectors but do not contribute to the composite GSS Index score.
 
-- **Gold rising + Treasuries rising** = flight-to-safety
-- **Gold rising + equities rising** = inflation hedge demand
-- **Gold rising + dollar weakening** = dollar confidence erosion
+- **Gold rising + Treasuries rising** → flight-to-safety
+- **Gold rising + equities rising** → inflation hedge demand
+- **Gold rising + dollar weakening** → dollar confidence erosion
 
-## Architecture Overview
+## Drawdown Events
 
-The system follows a pipeline architecture:
+The GSS tracks signal behavior across 13 major equity drawdown events, providing historical context for how stress patterns developed in prior crises:
 
-1. **Data Collection** — Automated fetchers pull daily readings from public financial data sources
-2. **Signal Processing** — Raw data is normalized into 0-100 sub-scores with domain-specific logic
-3. **Scoring** — Sub-scores are aggregated into domain scores, then into the composite GSS Index
-4. **Dashboard** — A self-contained HTML report is generated and deployed to the web
+1987 Black Monday · 1990 S&L Crisis · 2000 Dot-com Bust · 2001 Sept 11 · 2007 Global Financial Crisis · 2011 Euro Crisis · 2015 China Shock · 2018 Q4 Selloff · 2020 COVID Crash · 2022 Fed Hikes · 2023 SVB Crisis · 2024 Yen Carry Unwind · 2025 Liberation Day
 
-The system runs on a schedule aligned to US market hours and updates the live dashboard automatically.
+Signal trend charts display these events as stress period overlays, making it easy to see how individual signals behaved during past dislocations.
+
+## How It Works
+
+The system follows a daily pipeline:
+
+1. **Data Collection** — Automated fetchers pull readings from public financial data sources
+2. **Signal Processing** — Raw data is scored into normalized 0–100 sub-scores
+3. **Scoring** — Sub-scores are aggregated into vector scores, then into the composite GSS Index
+4. **Dashboard** — An interactive web application is updated and deployed
+
+The system runs daily on a schedule aligned to US market hours.
 
 ## License
 
-This project is proprietary. The dashboard output is shared for informational purposes only. Source code is not publicly available.
+This project is proprietary. The dashboard is shared for informational purposes only. Source code is not publicly available.
 
 ---
 
 *Built as a personal research tool. Not financial advice.*
-# GSS-public
